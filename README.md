@@ -22,30 +22,6 @@ O APK é para Android. O armazenamento é separado do Expo Go: partidas feitas n
 
 O download está hospedado no GitHub Releases e não depende do prazo de retenção do arquivo no Expo. [Detalhes da build v2.1.6](https://expo.dev/accounts/leomacedo/projects/saque-certo/builds/a7a42893-d7a7-48ca-ac2d-6e933b676d29).
 
-## Disponibilizar o APK no GitHub Releases
-
-Para quem mantém o repositório, após testar o APK:
-
-1. Faça commit e push dos arquivos desta versão para o GitHub.
-2. No repositório, abra **Releases → Draft a new release**.
-3. Crie uma nova tag com o número da próxima versão, apontando para o commit correspondente, e use o título **Saque Certo vNÚMERO_DA_VERSÃO**. Preserve as tags e Releases anteriores.
-4. Descreva as mudanças e anexe o instalador com o nome `SaqueCerto-vNÚMERO_DA_VERSÃO-android.apk` na área de arquivos da Release. O APK deve ser anexado ali, sem adicioná-lo às pastas do código.
-5. Clique em **Publish release** quando estiver pronto para distribuir.
-6. Copie o endereço do APK anexado e substitua o link de download no início deste README. Faça commit e push dessa atualização.
-
-Os arquivos **Source code (zip/tar.gz)** gerados pelo GitHub são o código-fonte; para instalar no celular, baixe o arquivo com extensão **.apk**. Novas versões podem ter suas próprias Releases, preservando as anteriores. [Instruções oficiais do GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
-
-## Executar o projeto para desenvolvimento
-
-Instale Node.js LTS e Expo Go compatível com SDK 58. Na raiz do projeto:
-
-```powershell
-npm ci
-npx expo start --go --clear --port 8082
-```
-
-Leia o QR Code no Expo Go, com celular e computador na mesma rede. Alternativa por túnel: `npx expo start --go --tunnel`. Confira **V2.1.6** no menu.
-
 ## Configurações e set único
 
 Ao tentar fechar configurações alteradas, o aplicativo pergunta se deseja salvar antes de sair. **Salvar** valida e aplica os valores e continua a saída solicitada; **Cancelar** mantém o menu aberto com as alterações; **Fechar sem salvar** descarta as edições pendentes e fecha o menu, sem executar outra ação solicitada, como iniciar um aquecimento. O aviso vale para Fechar, toque fora do painel, Voltar do Android e ações que saem do menu. Se não houve alteração ou os valores foram revertidos, o menu fecha diretamente. Cores escolhidas no seletor continuam sendo aplicadas imediatamente.
@@ -59,25 +35,6 @@ Na tela do placar, o botão ou gesto Voltar do Android pede confirmação antes 
 Menus e seletores mantêm seu comportamento de fechar ou voltar à etapa anterior; aquecimento e tempo técnico mantêm seus próprios controles de saída. Confirmações obrigatórias de troca de lados e a súmula final continuam protegidas.
 
 Com **Menu → Preferências → Som ao marcar ponto** ativado, cada ponto aceito emite um toque local de 50 milissegundos, em volume baixo, sem depender da internet. Para desativar, desligue essa opção e toque em **Salvar configurações**. A escolha permanece ao reabrir o aplicativo e não altera os alarmes de aquecimento e tempo técnico. A opção começa ativada, inclusive ao recuperar partidas de versões anteriores. Escolher o sacador, desfazer e toques bloqueados não emitem esse som. O volume de mídia do aparelho continua valendo.
-
-## APK Android independente
-
-O projeto está preparado para EAS Build, com o nome **Saque Certo**, pacote **com.saque.certo**, orientação landscape e identidade visual oficial. O ícone adaptativo usa fundo azul-escuro e margem para as máscaras Android; a abertura nativa é discreta e não adiciona etapas à partida.
-
-```powershell
-npm ci
-npx eas-cli@latest login
-npx eas-cli@latest init
-npx eas-cli build --platform android --profile preview
-```
-
-No primeiro `init`, vincule ao seu projeto Expo existente ou crie o projeto `saque-certo`. O EAS adicionará a identificação pública do projeto ao app.json. Na primeira build, autorize as credenciais Android pelo terminal; em atualizações, preserve a mesma assinatura. Não salve senhas ou chaves no repositório.
-
-O perfil **preview** gera APK de distribuição interna, sem cliente de desenvolvimento: código e recursos ficam no aplicativo, sem depender do Metro ou do Expo Go. Baixe o APK pelo link ao final da build ou pelo painel Expo. O perfil **production** gera AAB para eventual distribuição pela loja; nenhuma publicação é automática.
-
-Mantenha o pacote Android e a assinatura nas futuras atualizações. O EAS incrementa `android.versionCode` localmente em cada build; comite essa alteração para manter o contador. O guia completo **GUIA_APK.md** fica na subpasta de documentação da entrega em SaqueCertoBackups, fora do repositório.
-
-**Situação desta entrega:** APK v2.1.6, compilação 9, publicado como estável no GitHub após teste no celular relatado pelo responsável pelo projeto. Projeto vinculado à conta Expo `leomacedo`, com assinatura Android mantida no Expo. Referência para futuras compilações: [criar APK com EAS Build](https://docs.expo.dev/build-reference/apk/).
 
 ## Nova partida e preparação
 
