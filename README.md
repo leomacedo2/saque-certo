@@ -66,7 +66,7 @@ No último set possível das melhores de 3, 5 ou 7, com a troca decisiva ativada
 
 Referência: [ITTF Statutes 2026, 2.13.3–2.13.7](https://documents.ittf.sport/document/389). O sistema de aceleração está fora do escopo. Desativar a troca decisiva no menu cria um **formato personalizado**, sem troca física nem mudança de recepção associada; a opção vale para a próxima partida.
 
-## Teste rápido de duplas no Expo Go
+## Teste rápido de duplas
 
 1. Use 11 pontos, melhor de 3 e troca decisiva ativada. Inicie Duplas, escolha A, A1 e B1; recuse aquecimento.
 2. Some pontos aos pares e confira o ciclo da tabela. Alterne pontos de A/B até 10 × 10: A2 deve sacar para B2; após um ponto, B2 saca para A1. Mais um ponto de A encerra em 12 × 10.
